@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - TechStore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .profile-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+        
+        .profile-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .profile-header h1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .profile-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .profile-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .info-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .info-group label {
+            display: block;
+            color: #b0b0b0;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .info-group input,
+        .info-group select {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #e0e0e0;
+            font-size: 1rem;
+        }
+        
+        .info-group input[readonly] {
+            background: rgba(255, 255, 255, 0.03);
+            cursor: not-allowed;
+        }
+        
+        .profile-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        .btn-edit,
+        .btn-save,
+        .btn-cancel {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-edit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-edit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-save {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .btn-save:hover {
+            background: #45a049;
+        }
+        
+        .btn-cancel {
+            background: #f44336;
+            color: white;
+        }
+        
+        .btn-cancel:hover {
+            background: #da190b;
+        }
+        
+        .order-history {
+            margin-top: 3rem;
+        }
+        
+        .order-history h2 {
+            color: #e0e0e0;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+        
+        .order-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .order-id {
+            color: #667eea;
+            font-weight: 700;
+        }
+        
+        .order-date {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+        }
+        
+        .order-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .order-status.pending {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+        
+        .order-status.completed {
+            background: rgba(40, 167, 69, 0.2);
+            color: #28a745;
+        }
+        
+        .order-status.cancelled {
+            background: rgba(220, 53, 69, 0.2);
+            color: #dc3545;
+        }
+        
+        .order-items {
+            margin-top: 1rem;
+        }
+        
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        
+        .order-total {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            color: #e0e0e0;
+        }
+        
+        .loading {
+            text-align: center;
+            color: #b0b0b0;
+            padding: 2rem;
+        }
+        
+        .error {
+            background: rgba(220, 53, 69, 0.1);
+            border: 1px solid rgba(220, 53, 69, 0.3);
+            color: #dc3545;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+
+<body class="dark-mode">
+    <div class="bg-animated"></div>
+
+    <header id="header">
+        <nav>
+            <div class="logo">TechStore</div>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="login-btn" class="login-btn">Login</button>
+                <div class="cart">
+                    <div class="cart-button">
+                        <svg class="cart-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span id="cart-count">0</span>
+                    </div>
+                    <div class="cart-dropdown">
+                        <ul id="cart-items">
+                            <li style="justify-content: center;">Your cart is empty</li>
+                        </ul>
+                        <button id="checkout-btn" style="display: none;">Checkout Now</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="profile-container">
+        <div class="profile-header">
+            <h1>My Profile</h1>
+            <p>Manage your account information and view order history</p>
+        </div>
+
+        <div id="loading" class="loading">
+            Loading profile...
+        </div>
+
+        <div id="error" class="error" style="display: none;">
+            Error loading profile. Please try again.
+        </div>
+
+        <div id="profile-content" style="display: none;">
+            <!-- Profile Information -->
+            <div class="profile-card">
+                <h2 style="color: #e0e0e0; margin-bottom: 2rem; font-size: 1.8rem;">Account Information</h2>
+
+                <form id="profile-form">
+                    <div class="profile-info">
+                        <div class="info-group">
+                            <label for="username">Username</label>
+                            <input type="text" id="username" readonly>
+                        </div>
+                        <div class="info-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" readonly>
+                        </div>
+                        <div class="info-group">
+                            <label for="first-name">First Name</label>
+                            <input type="text" id="first-name" placeholder="Enter your first name">
+                        </div>
+                        <div class="info-group">
+                            <label for="last-name">Last Name</label>
+                            <input type="text" id="last-name" placeholder="Enter your last name">
+                        </div>
+                        <div class="info-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="Enter your phone number">
+                        </div>
+                        <div class="info-group">
+                            <label for="address">Address</label>
+                            <input type="text" id="address" placeholder="Enter your address">
+                        </div>
+                    </div>
+
+                    <div class="profile-actions">
+                        <button type="button" class="btn-edit" id="edit-btn">Edit Profile</button>
+                        <button type="submit" class="btn-save" id="save-btn" style="display: none;">Save Changes</button>
+                        <button type="button" class="btn-cancel" id="cancel-btn" style="display: none;">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Order History -->
+            <div class="order-history">
+                <h2>Order History</h2>
+                <div id="orders-container">
+                    <div class="loading">Loading orders...</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 TechStore. All rights reserved. | Premium Electronics & Gadgets</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        let currentUser = null;
+        let isEditing = false;
+        let originalData = {};
+
+        // Check authentication on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = 'home.html';
+                return;
+            }
+
+            // Verify token and get user info
+            fetch('/api/verify', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.user) {
+                        currentUser = data.user;
+                        loadProfile();
+                        loadOrderHistory();
+                    } else {
+                        alert('Session expired. Please login again.');
+                        localStorage.removeItem('token');
+                        window.location.href = 'home.html';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('loading').style.display = 'none';
+                    document.getElementById('error').style.display = 'block';
+                });
+        });
+
+        function loadProfile() {
+            // For now, we'll just show basic user info
+            // In a real app, you'd fetch additional profile data from the server
+            document.getElementById('username').value = currentUser.username;
+            document.getElementById('email').value = currentUser.username + '@example.com'; // Placeholder
+
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('profile-content').style.display = 'block';
+        }
+
+        function loadOrderHistory() {
+            // For now, show a message that order history will be implemented
+            // In a real app, you'd fetch orders from the server
+            const ordersContainer = document.getElementById('orders-container');
+            ordersContainer.innerHTML = `
+                <div style="text-align: center; color: #b0b0b0; padding: 2rem;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📦</div>
+                    <h3>No orders yet</h3>
+                    <p>Your order history will appear here once you make your first purchase.</p>
+                    <a href="products.html" style="color: #667eea; text-decoration: none;">Start shopping →</a>
+                </div>
+            `;
+        }
+
+        // Edit profile functionality
+        document.getElementById('edit-btn').addEventListener('click', function() {
+            isEditing = true;
+            toggleEditMode();
+            // Store original values
+            originalData = {
+                firstName: document.getElementById('first-name').value,
+                lastName: document.getElementById('last-name').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value
+            };
+        });
+
+        document.getElementById('cancel-btn').addEventListener('click', function() {
+            isEditing = false;
+            // Restore original values
+            document.getElementById('first-name').value = originalData.firstName;
+            document.getElementById('last-name').value = originalData.lastName;
+            document.getElementById('phone').value = originalData.phone;
+            document.getElementById('address').value = originalData.address;
+            toggleEditMode();
+        });
+
+        document.getElementById('profile-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (!isEditing) return;
+
+            // In a real app, you'd send this data to the server
+            const profileData = {
+                firstName: document.getElementById('first-name').value,
+                lastName: document.getElementById('last-name').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value
+            };
+
+            // Simulate saving (in real app, make API call)
+            alert('Profile updated successfully!');
+            isEditing = false;
+            toggleEditMode();
+        });
+
+        function toggleEditMode() {
+            const inputs = ['first-name', 'last-name', 'phone', 'address'];
+            const editBtn = document.getElementById('edit-btn');
+            const saveBtn = document.getElementById('save-btn');
+            const cancelBtn = document.getElementById('cancel-btn');
+
+            inputs.forEach(id => {
+                const input = document.getElementById(id);
+                input.readOnly = !isEditing;
+                input.style.background = isEditing ? 'rgba(255, 255, 255, 0.05)' : 'rgba(255, 255, 255, 0.03)';
+            });
+
+            if (isEditing) {
+                editBtn.style.display = 'none';
+                saveBtn.style.display = 'inline-block';
+                cancelBtn.style.display = 'inline-block';
+            } else {
+                editBtn.style.display = 'inline-block';
+                saveBtn.style.display = 'none';
+                cancelBtn.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+
+</html>

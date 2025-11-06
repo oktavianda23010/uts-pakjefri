@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Leica - Premium Photography</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark-mode">
+    <div class="bg-animated"></div>
+
+    <header id="header">
+        <nav>
+            <div class="logo">TechStore</div>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="login-btn" class="login-btn">Login</button>
+                <button id="profile-btn" class="profile-btn" style="display: none;" onclick="window.location.href='profile.html'">Profile</button>
+                <div class="cart">
+                    <div class="cart-button">
+                        <svg class="cart-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span id="cart-count">0</span>
+                    </div>
+                    <div class="cart-dropdown">
+                        <ul id="cart-items">
+                            <li style="justify-content: center;">Your cart is empty</li>
+                        </ul>
+                        <button id="checkout-btn" style="display: none;">Checkout Now</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="about-section">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>About Leica</h2>
+                        <p>Founded in 1914, Leica Camera AG has been at the forefront of photographic innovation for over a century. Our commitment to precision engineering and optical excellence has made Leica synonymous with professional photography worldwide.</p>
+                        <p>We believe that every photograph tells a story, and our cameras are crafted to capture those moments with unparalleled clarity and detail. From the legendary Leica M-System to our cutting-edge SL-Series, each camera represents
+                            our dedication to the art and science of photography.</p>
+                        <div class="about-stats">
+                            <div class="stat">
+                                <h3>100+</h3>
+                                <p>Years of Excellence</p>
+                            </div>
+                            <div class="stat">
+                                <h3>1000+</h3>
+                                <p>Professional Photographers</p>
+                            </div>
+                            <div class="stat">
+                                <h3>50+</h3>
+                                <p>Countries Served</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <img src="10607_Leica_SL3_frontal_cap_LoRes_590x.jpg" alt="Leica SL3 Camera" class="about-camera">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 TechStore. All rights reserved. | Premium Electronics & Gadgets</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

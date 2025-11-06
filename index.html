@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore - Premium Electronics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark-mode">
+    <div class="bg-animated"></div>
+
+    <header id="header">
+        <nav>
+            <div class="logo">TechStore</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#catalog">Products</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="login-btn" class="login-btn">Login</button>
+                <button id="profile-btn" class="profile-btn" style="display: none;" onclick="window.location.href='profile.html'">Profile</button>
+                <div class="cart">
+                    <div class="cart-button">
+                        <svg class="cart-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span id="cart-count">0</span>
+                    </div>
+                    <div class="cart-dropdown">
+                        <ul id="cart-items">
+                            <li style="justify-content: center;">Your cart is empty</li>
+                        </ul>
+                        <button id="checkout-btn" style="display: none;">Checkout Now</button>
+                    </div>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1>Premium Electronics Store</h1>
+                <p>Discover cutting-edge technology and innovation at unbeatable prices</p>
+                <a href="#catalog" class="btn">Explore Products</a>
+            </div>
+        </section>
+
+        <section id="catalog" class="catalog">
+            <div class="catalog-header">
+                <h2>Featured Products</h2>
+                <p class="catalog-subtitle">Handpicked selection of the latest tech gadgets</p>
+            </div>
+
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400&h=300&fit=crop" alt="Smartphone" class="product-image">
+                        <div class="product-badge">New</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Mobile</div>
+                        <h3>Premium Smartphone</h3>
+                        <p class="description">Latest flagship with advanced AI camera and 5G connectivity</p>
+                        <div class="product-footer">
+                            <p class="price">Rp 4,485,000</p>
+                            <button onclick="addToCart('Premium Smartphone', 4485000, 'https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=100&h=100&fit=crop')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=400&h=300&fit=crop" alt="Laptop" class="product-image">
+                        <div class="product-badge">Popular</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Computing</div>
+                        <h3>Pro Laptop</h3>
+                        <p class="description">Ultra-thin powerhouse for professionals and creators</p>
+                        <div class="product-footer">
+                            <p class="price">Rp 13,485,000</p>
+                            <button onclick="addToCart('Pro Laptop', 13485000, 'https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=100&h=100&fit=crop')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop" alt="Headphones" class="product-image">
+                        <div class="product-badge">Hot</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Audio</div>
+                        <h3>Wireless Headphones</h3>
+                        <p class="description">Studio-quality sound with active noise cancellation</p>
+                        <div class="product-footer">
+                            <p class="price">Rp 2,985,000</p>
+                            <button onclick="addToCart('Wireless Headphones', 2985000, 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=100&h=100&fit=crop')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop" alt="Smartwatch" class="product-image">
+                        <div class="product-badge">New</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Wearable</div>
+                        <h3>Smart Watch Pro</h3>
+                        <p class="description">Advanced health tracking with ECG and GPS</p>
+                        <div class="product-footer">
+                            <p class="price">Rp 3,735,000</p>
+                            <button onclick="addToCart('Smart Watch Pro', 3735000, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=100&h=100&fit=crop')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&h=300&fit=crop" alt="Wireless Earbuds" class="product-image">
+                        <div class="product-badge">Sale</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Audio</div>
+                        <h3>True Wireless Earbuds</h3>
+                        <p class="description">Premium sound in a compact, portable design</p>
+                        <div class="product-footer">
+                            <p class="price">Rp 1,935,000</p>
+                            <button onclick="addToCart('True Wireless Earbuds', 1935000, 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=100&h=100&fit=crop')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&h=300&fit=crop" alt="Bluetooth Speaker" class="product-image">
+                        <div class="product-badge">Popular</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Audio</div>
+                        <h3>Portable Speaker</h3>
+                        <p class="description">360° sound with waterproof design and 24hr battery</p>
+                        <div class="product-footer">
+                            <p class="price">Rp 1,485,000</p>
+                            <button onclick="addToCart('Portable Speaker', 1485000, 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=100&h=100&fit=crop')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400&h=300&fit=crop" alt="Gaming Mouse" class="product-image">
+                        <div class="product-badge">Hot</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Gaming</div>
+                        <h3>Pro Gaming Mouse</h3>
+                        <p class="description">RGB lighting with 16,000 DPI sensor and programmable buttons</p>
+                        <div class="product-footer">
+                            <p class="price">Rp 1,185,000</p>
+                            <button onclick="addToCart('Pro Gaming Mouse', 1185000, 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=100&h=100&fit=crop')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=300&fit=crop" alt="Tablet" class="product-image">
+                        <div class="product-badge">New</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">Computing</div>
+                        <h3>Tablet Pro</h3>
+                        <p class="description">Perfect balance of portability and performance</p>
+                        <div class="product-footer">
+                            <p class="price">Rp 6,735,000</p>
+                            <button onclick="addToCart('Tablet Pro', 6735000, 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=100&h=100&fit=crop')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 TechStore. All rights reserved. | Premium Electronics & Gadgets</p>
+    </footer>
+
+    <!-- Checkout Page Modal -->
+    <div id="checkout-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.95); z-index: 2000; overflow-y: auto;">
+        <div style="max-width: 900px; margin: 2rem auto; padding: 2rem;">
+            <div style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px; padding: 3rem; position: relative;">
+                <button onclick="closeCheckout()" style="position: absolute; top: 1.5rem; right: 1.5rem; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); color: #e0e0e0; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; transition: all 0.3s;">×</button>
+
+                <h2 style="font-size: 2.5rem; margin-bottom: 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Checkout</h2>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 3rem;">
+                    <!-- Order Summary -->
+                    <div>
+                        <h3 style="color: #e0e0e0; font-size: 1.5rem; margin-bottom: 1.5rem; font-weight: 700;">Order Summary</h3>
+                        <div id="checkout-items" style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 1.5rem;"></div>
+
+                        <div style="margin-top: 1.5rem; padding: 1.5rem; background: rgba(102, 126, 234, 0.1); border: 1px solid rgba(102, 126, 234, 0.3); border-radius: 16px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; color: #b0b0b0;">
+                                <span>Subtotal:</span>
+                                <span id="subtotal">$0</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; color: #b0b0b0;">
+                                <span>Shipping:</span>
+                                <span>Free</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; color: #b0b0b0;">
+                                <span>Tax:</span>
+                                <span id="tax">$0</span>
+                            </div>
+                            <hr style="border: none; border-top: 1px solid rgba(255, 255, 255, 0.2); margin: 1rem 0;">
+                            <div style="display: flex; justify-content: space-between; font-size: 1.5rem; font-weight: 700; color: #e0e0e0;">
+                                <span>Total:</span>
+                                <span id="total">$0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Form -->
+                    <div>
+                        <h3 style="color: #e0e0e0; font-size: 1.5rem; margin-bottom: 1.5rem; font-weight: 700;">Payment Details</h3>
+                        <form id="checkout-form" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                            <div>
+                                <label style="display: block; color: #b0b0b0; margin-bottom: 0.5rem; font-weight: 600;">Full Name</label>
+                                <input type="text" required placeholder="John Doe" style="width: 100%; padding: 1rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; color: #e0e0e0; font-size: 1rem;">
+                            </div>
+
+                            <div>
+                                <label style="display: block; color: #b0b0b0; margin-bottom: 0.5rem; font-weight: 600;">Email Address</label>
+                                <input type="email" required placeholder="john@example.com" style="width: 100%; padding: 1rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; color: #e0e0e0; font-size: 1rem;">
+                            </div>
+
+                            <div>
+                                <label style="display: block; color: #b0b0b0; margin-bottom: 0.5rem; font-weight: 600;">Card Number</label>
+                                <input type="text" required placeholder="1234 5678 9012 3456" maxlength="19" style="width: 100%; padding: 1rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; color: #e0e0e0; font-size: 1rem;">
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <div>
+                                    <label style="display: block; color: #b0b0b0; margin-bottom: 0.5rem; font-weight: 600;">Expiry Date</label>
+                                    <input type="text" required placeholder="MM/YY" maxlength="5" style="width: 100%; padding: 1rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; color: #e0e0e0; font-size: 1rem;">
+                                </div>
+
+                                <div>
+                                    <label style="display: block; color: #b0b0b0; margin-bottom: 0.5rem; font-weight: 600;">CVV</label>
+                                    <input type="text" required placeholder="123" maxlength="3" style="width: 100%; padding: 1rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; color: #e0e0e0; font-size: 1rem;">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label style="display: block; color: #b0b0b0; margin-bottom: 0.5rem; font-weight: 600;">Billing Address</label>
+                                <textarea required placeholder="123 Main Street, City, State, ZIP" rows="3" style="width: 100%; padding: 1rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; color: #e0e0e0; font-size: 1rem; resize: vertical;"></textarea>
+                            </div>
+
+                            <button type="submit" style="width: 100%; padding: 1.2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 12px; cursor: pointer; font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s; margin-top: 1rem;">
+                                Complete Purchase
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div style="text-align: center; color: #808080; font-size: 0.9rem;">
+                    🔒 Your payment information is secure and encrypted
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Redirect to home.html immediately
+        window.location.href = 'home.html';
+    </script>
+</body>
+
+</html>
